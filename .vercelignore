@@ -26,3 +26,13 @@ solomonteknika-revamp-preview-v1.html
 # Exclude README/docs that aren't part of the deployed site
 SECURITY-KIT-README.md
 DEPLOYMENT.md
+
+# CR-0097 Ethan condition 1: stop serving internal and unused files from the public root
+CLAUDE.md
+supabase/
+serbisuyo-perf-kit/
+utils/
+tailwind.config.js
+tsconfig.json
+postcss.config.js
+.env.example

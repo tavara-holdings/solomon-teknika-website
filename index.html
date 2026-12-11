@@ -437,7 +437,7 @@
         @media (max-width: 768px) { .founder-grid { grid-template-columns: 1fr; gap: 40px; } }
 
         /* Values */
-        .values-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+        .values-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
         .value-card {
             background: var(--card-bg); padding: 36px 20px; text-align: center;
             border-top: 2px solid transparent; transition: all 0.4s;
@@ -447,14 +447,17 @@
         .value-card:nth-child(3):hover { border-top-color: var(--gold); }
         .value-card:nth-child(4):hover { border-top-color: var(--vivid-magenta); }
         .value-card:nth-child(5):hover { border-top-color: var(--electric-purple); }
+        .value-card:nth-child(6):hover { border-top-color: var(--cyan); }
         .value-letter { font-family: 'Jost', sans-serif; font-size: 2.8rem; font-weight: 900; margin-bottom: 8px; }
         .value-card:nth-child(1) .value-letter { color: var(--neon-orange); }
         .value-card:nth-child(2) .value-letter { color: var(--hot-red); }
         .value-card:nth-child(3) .value-letter { color: var(--gold); }
         .value-card:nth-child(4) .value-letter { color: var(--vivid-magenta); }
         .value-card:nth-child(5) .value-letter { color: var(--electric-purple); }
+        .value-card:nth-child(6) .value-letter { color: var(--cyan); }
         .value-card h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; color: var(--white); }
         .value-card p { font-size: 0.78rem; color: var(--text-light-secondary); }
+        @media (min-width: 769px) and (max-width: 1024px) { .values-grid { grid-template-columns: repeat(3, 1fr); } }
         @media (max-width: 768px) { .values-grid { grid-template-columns: 1fr 1fr; } }
 
         /* Acquirers */
@@ -756,13 +759,14 @@
     <section class="section-alt" style="padding: 80px 0;">
         <div class="container">
             <span class="section-label" style="display: block; text-align: center;">Core Values</span>
-            <h2 class="section-title" style="text-align: center; margin-bottom: 48px;"><span class="gradient-text">G.R.E.A.T.</span></h2>
+            <h2 class="section-title" style="text-align: center; margin-bottom: 48px;"><span class="gradient-text">G.R.E.A.T.S.</span></h2>
             <div class="values-grid">
                 <div class="value-card"><div class="value-letter">G</div><h3>Grace-Centered Giving</h3><p>Leading with generosity and purpose</p></div>
                 <div class="value-card"><div class="value-letter">R</div><h3>Resolute Resilience</h3><p>Unwavering through uncertainty</p></div>
                 <div class="value-card"><div class="value-letter">E</div><h3>Extraordinary Excellence</h3><p>Every product commands premium multiples</p></div>
                 <div class="value-card"><div class="value-letter">A</div><h3>Authentic Action</h3><p>Results-driven execution, not theory</p></div>
                 <div class="value-card"><div class="value-letter">T</div><h3>Transformational Impact</h3><p>Proving the venture studio model</p></div>
+                <div class="value-card"><div class="value-letter">S</div><h3>Sense of Humor</h3><p>Serious about the work, light about ourselves.</p></div>
             </div>
         </div>
     </section>

@@ -36,3 +36,6 @@ tailwind.config.js
 tsconfig.json
 postcss.config.js
 .env.example
+Visuals/
+logo-full.png
+logo-mark.png

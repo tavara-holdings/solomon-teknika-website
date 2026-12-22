@@ -43,7 +43,7 @@ export async function GET() { return json({ live: !!process.env.ANTHROPIC_API_KE
 export async function POST(request) {
   if (!process.env.ANTHROPIC_API_KEY) return json({ error: 'offline' }, 503);
   if (!allowed(request.headers.get('origin'))) return json({ error: 'origin' }, 403);
-  if (limited((request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim())) return json({ error: 'busy' }, 429);
+  if (limited((request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim())) return json({ error: 'busy' }, 429);
   let messages;
   try {
     const body = await request.json();

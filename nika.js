@@ -1,5 +1,5 @@
 /* NIKA, AI Chief of Staff at SOLOMON TEKNIKA. Prepared answers from this site only. Makes no network calls.
-   Placeholder picture: the logo mark (images/mark.webp). Put a portrait there and change av() when one is approved. */
+   Portrait: images/nika.jpg. */
 (function () {
   'use strict';
   if (document.getElementById('nika')) return;
@@ -36,7 +36,7 @@
     '#nika *{box-sizing:border-box}#nika p{margin:0}#nika button{font:inherit;color:inherit;cursor:pointer}' +
     '#nika-open{display:flex;align-items:center;gap:.65rem;background:#FFFDF8;border:1px solid #0A1A35;border-radius:40px;padding:.4rem 1.2rem .4rem .45rem;text-align:left;transition:transform .3s}#nika-open:hover{transform:translateY(-3px)}' +
     '#nika-open b{display:block;font-size:.95rem;line-height:1.2}#nika-open small{display:block;font-size:.8rem;color:#4C566A;line-height:1.25}' +
-    '#nika .nika-av{width:42px;height:42px;padding:7px;border-radius:50%;object-fit:contain;flex-shrink:0;display:block;background:#F8F4ED;border:1px solid #DDD5C4}' +
+    '#nika .nika-av{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;display:block;background:#FBF0DA}' +
     '#nika-box{display:none;flex-direction:column;width:390px;max-width:calc(100vw - 24px);height:min(600px,calc(100vh - 110px));height:min(600px,calc(100dvh - 110px));background:#FFFDF8;border:1px solid #0A1A35;border-radius:0;overflow:hidden}' +
     '#nika.on #nika-box{display:flex}#nika.on #nika-open{display:none}' +
     '#nika-head{display:flex;align-items:center;gap:.75rem;border-bottom:1px solid #DDD5C4;padding:.8rem .6rem .8rem 1rem}#nika-head b{display:block;font-size:1.05rem;line-height:1.2}#nika-head small{font-size:.875rem;color:#4C566A}' +
@@ -55,7 +55,7 @@
     (kids || []).forEach(function (c) { e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return e;
   }
-  var av = function () { return el('img', { className: 'nika-av', src: '/images/mark.webp', alt: '', width: 48, height: 48 }); };
+  var av = function () { return el('img', { className: 'nika-av', src: '/images/nika.jpg', alt: '', width: 48, height: 48 }); };
   var log = el('div', { id: 'nika-log', role: 'log', 'aria-live': 'polite' });
   var inp = el('input', { id: 'nika-i', type: 'text', maxLength: 600, autocomplete: 'off', placeholder: 'Type a question', 'aria-label': 'Ask NIKA a question' });
   var opener = el('button', { id: 'nika-open', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'nika-box', 'aria-label': 'Ask NIKA, AI Chief of Staff' }, [av(), el('span', {}, [el('b', {}, ['Ask NIKA']), el('small', {}, ['AI Chief of Staff'])])]);

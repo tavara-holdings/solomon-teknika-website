@@ -6,12 +6,12 @@
   <!-- Homepage -->
   <url>
     <loc>https://solomonteknika.com/</loc>
-    <lastmod>2026-03-25</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://solomonteknika.com/og-cover.png</image:loc>
-      <image:title>SOLOMON TEKNIKA Venture Studio</image:title>
+      <image:title>SOLOMON TEKNIKA</image:title>
     </image:image>
   </url>
 
@@ -66,13 +66,6 @@
   <!-- Legal Pages (low priority, noindex but included for completeness) -->
   <url>
     <loc>https://solomonteknika.com/privacy.html</loc>
-    <lastmod>2026-03-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-
-  <url>
-    <loc>https://solomonteknika.com/terms.html</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>

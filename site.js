@@ -85,9 +85,10 @@
   var movers = $$('[data-move]').map(function (e) { return { e: e, k: +e.getAttribute('data-move'), p: e.parentNode }; }), due = false;
   function tick() {
     due = false; var h = innerHeight;
+    document.documentElement.classList.toggle('hero-in', $('.stack').getBoundingClientRect().bottom > h * .8); /* phones: NIKA waits until the first picture has passed */
     if (!calm.matches) movers.forEach(function (m) {
       var r = m.p.getBoundingClientRect(); if (r.bottom < -200 || r.top > h + 200) return;
-      var d = m.p.className === 'stack' ? Math.max(0, scrollY) : r.height * .5 + (r.top - h / 2 + r.height / 2) * -1;
+      var d = m.p.className === 'stack' ? Math.min(900, Math.max(0, scrollY)) : r.height * .5 + (r.top - h / 2 + r.height / 2) * -1;
       if (m.p.className !== 'stack') d = Math.max(0, Math.min(r.height * 2.2, d));
       m.e.style.transform = 'translate3d(0,' + (d * m.k).toFixed(1) + 'px,0)';
     });

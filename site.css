@@ -181,3 +181,4 @@ blockquote{font-family:var(--serif);font-size:clamp(1.45rem,2.2vw,2rem);font-wei
  .f2{grid-template-columns:1fr}.fw-cta,.send .btn{width:100%}
  .foot nav,.foot nav+nav{grid-column:1/13}
 }
+#faq{padding-bottom:var(--gap)}.faq-l{border-top:1px solid var(--ink);margin-top:clamp(1.8rem,3vw,3rem)}.faq-l details{border-bottom:1px solid var(--rule)}.faq-l summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1.5rem;align-items:baseline;padding:1.25rem 0;font-size:clamp(1.08rem,1.5vw,1.3rem);font-weight:500;color:var(--ink)}.faq-l summary::-webkit-details-marker{display:none}.faq-l summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--hot)}.faq-l details[open] summary::after{content:"\2212"}.faq-l p{max-width:46rem;padding:0 2.5rem 1.5rem 0;margin:0;color:var(--soft);line-height:1.65}

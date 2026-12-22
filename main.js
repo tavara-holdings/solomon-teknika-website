@@ -181,14 +181,9 @@
                 return;
             }
 
-            // Analyze for fraud signals
+            // Score only: every message is sent, and the score travels with it, so a real visitor is never dropped
             const fraud = fraudDetector.analyze();
 
-            if (fraud.isLikelyBot) {
-                showStatus('Message sent successfully!', 'success');
-                console.warn('Submission blocked — fraud detected:', fraud.score, fraud.flags);
-                return;
-            }
 
             // Submit via Web3Forms
             btn.disabled = true;

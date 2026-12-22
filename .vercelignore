@@ -4,8 +4,8 @@ middleware/
 services/
 security-hardening-kit/
 next.config.js
-package.json
-package-lock.json
+tools/
+README.md
 node_modules/
 
 # Exclude internal docs / source-code working folders (untracked but defensive)

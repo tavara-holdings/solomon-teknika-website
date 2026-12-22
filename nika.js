@@ -1,4 +1,4 @@
-/* NIKA, AI Chief of Staff at SOLOMON TEKNIKA. Prepared answers from this site only. Makes no network calls.
+/* NIKA, AI Chief of Staff at SOLOMON TEKNIKA. Live answers from /api/ask when it is switched on; prepared answers otherwise.
    Portrait: images/nika.jpg. */
 (function () {
   'use strict';
@@ -23,13 +23,14 @@
     mandates: { t: 'The two mandates', k: 'mandate mandates keep two reasons own owns owned', a: 'Build to Keep: the 8 live platforms. Built and operated by SOLOMON TEKNIKA. Owned by TAVARA HOLDINGS.\nBuild to Sell: a selective capability for separate marketplace apps, designed to be handed over.', l: [['See both', '#mandates']], n: ['acquire', 'platforms'] },
     blasx: { t: 'The BLAS X Framework', k: 'framework blasx x model method methodology process how sprint lift accelerate scale multiply', a: 'BLAS X is our sprint cycle: Build, Lift, Accelerate, Scale, then Exit or Multiply.', l: [['Step through it', '#model']], n: ['build', 'mandates'] },
     cost: { t: 'Cost and timing', k: 'cost costs price prices pricing much rate rates budget fee fees quote timeline long weeks valuation magkano', a: 'I do not have prices or timelines to give you. Send us what you need and we will reply to your email.', l: [['Send your request', '#contact', 'build']], n: ['meeting'] },
-    meeting: { t: 'Book a meeting', k: 'meeting meet call book schedule appointment contact email talk reach touch', a: 'Send the form with your preferred time and we will reply to your email. I cannot confirm dates.', l: [['Book a Meeting', '#contact', 'meeting'], ['Email ' + MAIL, 'mailto:' + MAIL]], n: ['what', 'platforms'] },
+    meeting: { t: 'Book a meeting', k: 'meeting meet call book schedule appointment contact email talk reach touch', a: 'Send the form with your preferred time and we will reply to your email, or call +63 968 157 7288. I cannot confirm dates.', l: [['Book a Meeting', '#contact', 'meeting'], ['Email ' + MAIL, 'mailto:' + MAIL]], n: ['what', 'platforms'] },
     who: { t: 'Who is the founder?', k: 'who founder blas ramos owner ceo leader experience', a: 'BLAS RAMOS, Founder & Chief Visionary Officer of TAVARA HOLDINGS, with 20+ years of global experience across 12 industries.', l: [['blasramos.com', 'https://blasramos.com/']], n: ['values', 'what'] },
     values: { t: 'Beliefs and values', k: 'values value believe beliefs greats faith principles culture', a: 'GREATS is what we believe: Grace-Centered Giving, Resolute Resilience, Extraordinary Excellence, Authentic Action, Transformational Impact and Sense of Humor.\nFAITH is our values: Fidelity, Accountability, Integrity, Tenacity and Humility.', l: [['Read them', '#beliefs']], n: ['who'] },
     group: { t: 'The group', k: 'tavara holdings optima praxis group parent sister', a: 'SOLOMON TEKNIKA is a TAVARA HOLDINGS delivery engine. OPTIMA PRAXIS is the consulting practice in the same group.', l: [['tavaraholdings.com', 'https://tavaraholdings.com/'], ['optimapraxis.com', 'https://optimapraxis.com/']], n: ['who', 'what'] },
-    privacy: { k: 'privacy data personal delete', a: 'Our Privacy Policy explains what the contact form collects. Nothing you type here is saved or sent.', l: [['Privacy Policy', '/privacy.html']] },
+    privacy: { k: 'privacy data personal delete', a: 'Our Privacy Policy explains what this site collects and who handles it.', l: [['Privacy Policy', '/privacy.html']] },
     me: { t: 'Who is NIKA?', k: 'nika you your robot bot human real ai assistant name', a: 'I am NIKA, the AI Chief of Staff at SOLOMON TEKNIKA. I am not a person. I answer from what is on this website.', n: ['what', 'meeting'] },
     hello: { k: 'hi hello hey kumusta kamusta morning afternoon evening', a: 'Hello. How can I help you today?', n: ['build', 'partner', 'acquire', 'platforms'] },
+    crisis: { k: '', a: 'I am an AI and not able to give the help you deserve right now. Please contact local emergency services or someone you trust now.' },
     thanks: { k: 'thanks thank salamat', a: 'You are welcome. Anything else?', n: ['meeting', 'platforms'] }
   };
   var css = '#nika{position:fixed;right:20px;bottom:20px;z-index:90;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#0A1A35;line-height:1.5}' +
@@ -48,7 +49,7 @@
     '#nika .nika-n{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.2rem}#nika .nika-n button{background:#FFFDF8;border:1px solid #7A8394;border-radius:0;padding:.55rem .85rem;font-size:.9375rem;font-weight:500;text-align:left;transition:border-color .2s}#nika .nika-n button:hover{border-color:#F97316}' +
     '#nika-f{display:flex;gap:.5rem;padding:.75rem .8rem .5rem;border-top:1px solid #DDD5C4}#nika-i{flex:1;min-width:0;border:1px solid #7A8394;border-radius:0;padding:.65rem .8rem;font:inherit;font-size:1rem;color:inherit;background:#FFFDF8}' +
     '#nika-f button{border:0;border-radius:0;background:#0A1A35;color:#F8F4ED!important;font-weight:600;padding:0 1.1rem;min-height:46px}#nika-p{font-size:.8125rem;color:#4C566A;padding:0 .9rem .75rem}' +
-    '#nika :focus-visible{outline:2px solid #0A1A35;outline-offset:2px}@media(max-width:600px){#nika{right:12px;bottom:12px}#nika-open span{display:none}#nika-open{padding:4px}#nika-open .nika-av{width:52px;height:52px;border:0;background:#FFFDF8}.hero-in #nika:not(.on){opacity:0;visibility:hidden}#nika-box{height:min(640px,calc(100dvh - 24px))}}@media(prefers-reduced-motion:reduce){#nika-open{transition:none}}.menu-on #nika{visibility:hidden}@media print{#nika{display:none}}';
+    '.nika-m a{color:#0A1A35;font-weight:600;text-decoration:underline;text-underline-offset:3px}.nika-w{color:#5C6070}#nika :focus-visible{outline:2px solid #0A1A35;outline-offset:2px}@media(max-width:600px){#nika{right:12px;bottom:12px}#nika-open span{display:none}#nika-open{padding:4px}#nika-open .nika-av{width:52px;height:52px;border:0;background:#FFFDF8}.hero-in #nika:not(.on){opacity:0;visibility:hidden}#nika-box{height:min(640px,calc(100dvh - 24px))}}@media(prefers-reduced-motion:reduce){#nika-open{transition:none}}.menu-on #nika{visibility:hidden}@media print{#nika{display:none}}';
   function el(tag, props, kids) {
     var e = document.createElement(tag);
     for (var p in props || {}) p in e ? e[p] = props[p] : e.setAttribute(p, props[p]);
@@ -62,6 +63,7 @@
   var close = el('button', { id: 'nika-x', type: 'button', 'aria-label': 'Close NIKA' }, ['\u00d7']);
   var form = el('form', { id: 'nika-f' }, [inp, el('button', { type: 'submit' }, ['Ask'])]);
   var note = el('p', { id: 'nika-p' }, ['Prepared answers from this site. Nothing you type is saved or sent.']);
+  var live = false, busy = false, turns = [];
   var box = el('div', { id: 'nika-box', role: 'dialog', 'aria-label': 'NIKA, AI Chief of Staff' }, [
     el('div', { id: 'nika-head' }, [av(), el('div', {}, [el('b', {}, ['NIKA']), el('small', {}, ['AI Chief of Staff'])]), close]), log, form,
     note]);
@@ -74,17 +76,47 @@
     })));
     log.appendChild(m);
     if (extra && extra.n) log.appendChild(el('div', { className: 'nika-n' }, extra.n.map(function (id) {
-      var b = el('button', { type: 'button' }, [A[id].t]); b.addEventListener('click', function () { me(A[id].t); say(A[id].a, A[id]); }); return b;
+      var b = el('button', { type: 'button' }, [A[id].t]); b.addEventListener('click', function () { if (busy) return; me(A[id].t); say(A[id].a, A[id]); turns.push({ role: 'user', content: A[id].t }, { role: 'assistant', content: A[id].a }); }); return b;
     })));
     log.scrollTop = Math.max(0, m.offsetTop - log.offsetTop - 60);
   }
+  // Turns [name](link) into real links; only this site, the group, its platforms and our email are allowed
+  var ALLOW = /^(www\.)?(blasramos\.com|optimapraxis\.com|tavaraholdings\.com|solomonteknika\.com|hanapdok\.com|8cycles\.health|komuniti\.cloud|konekbid\.com|airagov\.com|bluewhaleops\.com|speakabell\.com|cityko\.app)$/;
+  function rich(node, t) {
+    node.textContent = '';
+    t.replace(/\u2014/g, ',').split(/(\[[^\]]+\]\([^)\s]+\))/).forEach(function (p) {
+      var m = p.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+      if (!m) { node.appendChild(document.createTextNode(p.replace(/\*\*/g, ''))); return; }
+      var u = null, o = null;
+      try { u = new URL(m[2], location.origin); } catch (e) {}
+      if (u && u.origin === location.origin) o = { href: u.pathname + u.search + u.hash };
+      else if (m[2] === 'mailto:' + MAIL) o = { href: m[2] };
+      else if (u && u.protocol === 'https:' && ALLOW.test(u.hostname)) o = { href: u.href, target: '_blank', rel: 'noopener' };
+      node.appendChild(o ? el('a', o, [m[1]]) : document.createTextNode(m[1]));
+    });
+  }
   function prepared(q) {
     var id = find(q);
-    if (id) return say(A[id].a, A[id]);
-    say('I do not have an answer ready for that. Please write to us directly.', { l: [['Send a message', '#contact', 'other'], ['Email ' + MAIL, 'mailto:' + MAIL]], n: ['what', 'platforms'] });
+    if (id) { say(A[id].a, A[id]); return A[id].a; }
+    say('I do not have an answer ready for that. Please write to us directly.', { l: [['Send a message', '#contact', 'other'], ['Email ' + MAIL, 'mailto:' + MAIL]], n: ['what', 'platforms'] }); return '';
+  }
+  function ask(q) {
+    turns.push({ role: 'user', content: q });
+    // someone in danger always gets the same careful answer at once
+    if (!live || find(q) === 'crisis') { var a = prepared(q); if (a) turns.push({ role: 'assistant', content: a }); return; }
+    busy = true; var got = '', m = el('div', { className: 'nika-m nika-w' }, ['One moment...']); log.appendChild(m); log.scrollTop = log.scrollHeight;
+    fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: turns.slice(-11) }) }).then(function (r) {
+      if (!r.ok || !r.body) throw new Error(r.status);
+      var rd = r.body.getReader(), d = new TextDecoder();
+      return (function next() { return rd.read().then(function (x) {
+        if (x.done) return; got += d.decode(x.value, { stream: true }); m.classList.remove('nika-w');
+        rich(m, got.replace(/\[[^\]]*(\]\([^)]*)?$/, '')); log.scrollTop = m.offsetTop - log.offsetTop - 60; return next(); }); })();
+    }).then(function () { if (!got.trim()) throw new Error('empty'); rich(m, got); turns.push({ role: 'assistant', content: got }); })
+      .catch(function () { m.remove(); turns.pop(); prepared(q); }).then(function () { busy = false; });
   }
   function me(t) { log.appendChild(el('div', { className: 'nika-m nika-u' }, [t])); }
   function find(q) {
+    if (/suicid|kill myself|end my life|hurt myself|want to die|magpakamatay|ayoko na mabuhay/i.test(q)) return 'crisis';
     if (/\b(who|what) are you\b|\bare you (an? )?(ai|bot|robot|human|person|real)\b/i.test(q)) return 'me';
     var w = q.toLowerCase().replace(/[^a-z0-9\u00f1 ]/g, ' ').split(/\s+/), best = null, top = 0;
     var weak = /^(what|who|you|your|about|do|does|how|app|apps|service|services|ai|name|live|x|two|8|make|project|talk|call|experience|about)$/;
@@ -92,7 +124,15 @@
     for (var id in A) { var s = 0, k = ' ' + A[id].k + ' '; w.forEach(function (x) { if (x && k.indexOf(' ' + x + ' ') > -1) s += /^(buy|acquire|acquiring|acquisition|owns|owned)$/.test(x) ? 6 : strong.test(x) ? 4 : weak.test(x) ? 1 : 2; }); if (s > top) { top = s; best = id; } }
     return best;
   }
+  var checked = false;
+  function check() {
+    if (checked) return; checked = true;
+    fetch('/api/ask').then(function (r) { return r.ok ? r.json() : {}; }).then(function (x) {
+      if (!x.live) return; live = true; inp.placeholder = 'Tell me what you need'; rich(note, 'NIKA is an AI and can make mistakes. Your messages go to our AI provider. Please do not share private details. [Privacy](/privacy.html)');
+    }).catch(function () {});
+  }
   function set(on) {
+    if (on) check();
     root.classList.toggle('on', on); opener.setAttribute('aria-expanded', on);
     if (on && !log.children.length) say('Hello. I am NIKA, the AI Chief of Staff at SOLOMON TEKNIKA. What brings you here today?', { n: ['build', 'partner', 'acquire', 'platforms'] });
     if (on) { if (window.innerWidth > 480) inp.focus(); else close.focus(); }
@@ -101,7 +141,7 @@
   close.addEventListener('click', function () { set(false); opener.focus(); });
   root.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); opener.focus(); } });
   form.addEventListener('submit', function (e) {
-    e.preventDefault(); var q = inp.value.trim(); if (!q) return; inp.value = ''; me(q); prepared(q);
+    e.preventDefault(); var q = inp.value.trim(); if (!q || busy) return; inp.value = ''; me(q); ask(q);
   });
   document.head.appendChild(el('style', {}, [css])); document.body.appendChild(root);
   window.__nika = { find: find, A: A };

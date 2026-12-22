@@ -22,14 +22,14 @@
         a:hover { text-decoration: underline; }
         .back { display: inline-block; margin-bottom: 32px; font-weight: 600; }
     </style>
-<link rel="canonical" href="https://solomonteknika.com/privacy.html">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="canonical" href="https://www.solomonteknika.com/privacy.html">
+<link rel="stylesheet" href="/legal.css">
 </head>
 <body>
     <div class="container">
         <a href="/" class="back">&larr; Back to SOLOMON TEKNIKA</a>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: March 11, 2026</p>
+        <p class="updated">Last updated: December 23, 2026</p>
 
         <h2>Who We Are</h2>
         <p>SOLOMON TEKNIKA is a venture studio operated under TAVARA HOLDINGS. This policy explains how we handle information collected through solomonteknika.com ("the Site").</p>
@@ -41,9 +41,13 @@
         <p>We use the information you provide solely to respond to your inquiry, evaluate potential business relationships, and protect against spam and fraudulent submissions. We do not sell, rent, or share your personal information with third parties for marketing purposes.</p>
 
         <h2>Form Submission Processing</h2>
-        <p>Contact form submissions are processed through Web3Forms, a third-party form handling service. Your submission data is transmitted securely via HTTPS and delivered to our business email. Web3Forms does not store your data beyond the delivery process. For their privacy practices, visit web3forms.com.</p>
+        <p>Contact form submissions are processed through Web3Forms, a third-party form handling service. Your submission data is transmitted securely via HTTPS and delivered to our business email. For their privacy practices, visit web3forms.com.</p>
 
-        <h2>Security Measures</h2>
+        <h2>NIKA, the AI Chief of Staff</h2>
+<p>NIKA is an AI, not a person. When you type a message to NIKA, that chat is sent to Anthropic, the company whose AI model writes the reply. Anthropic may keep it for a limited time under its own policies. This website does not save your chat, and BLAS RAMOS does not receive it. To limit misuse, your internet address is held briefly in memory to count messages. NIKA can make mistakes. Please do not share private details such as ID numbers, passwords, payment details or health records.</p>
+<h2>Hosting and Fonts</h2>
+<p>The site is hosted by Vercel and loads its fonts from Google. Both receive basic technical details, such as your internet address, when a page opens.</p>
+<h2>Security Measures</h2>
         <p>We implement industry-standard security measures including HTTPS encryption, Content Security Policy headers, XSS protection, clickjacking prevention, input sanitization, rate limiting, and automated fraud detection. While no system is 100% secure, we take reasonable steps to protect your data.</p>
 
         <h2>Data Retention</h2>
@@ -58,28 +62,6 @@
         <h2>Contact</h2>
         <p>For privacy-related inquiries, contact us at care@tavaraholdings.com.</p>
     </div>
-    <script>
-    // Lightweight analytics pageview tracker (shares IndexedDB with main site)
-    (function() {
-        const DB_NAME = 'st_analytics';
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onsuccess = () => {
-            const db = req.result;
-            if (db.objectStoreNames.contains('pageviews')) {
-                const tx = db.transaction('pageviews', 'readwrite');
-                tx.objectStore('pageviews').add({
-                    path: '/privacy.html',
-                    referrer: document.referrer ? 'internal' : 'direct',
-                    device: window.innerWidth < 768 ? 'mobile' : window.innerWidth < 1024 ? 'tablet' : 'desktop',
-                    viewport: window.innerWidth + 'x' + window.innerHeight,
-                    lang: navigator.language,
-                    sessionId: sessionStorage.getItem('st_sid') || (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)),
-                    utm: { source: 'direct', medium: 'none', campaign: 'none' },
-                    timestamp: Date.now()
-                });
-            }
-        };
-    })();
-    </script>
+    
 </body>
 </html>

@@ -56,28 +56,6 @@
         <h2>Contact</h2>
         <p>For questions about these Terms, contact us at care@tavaraholdings.com.</p>
     </div>
-    <script>
-    // Lightweight analytics pageview tracker (shares IndexedDB with main site)
-    (function() {
-        const DB_NAME = 'st_analytics';
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onsuccess = () => {
-            const db = req.result;
-            if (db.objectStoreNames.contains('pageviews')) {
-                const tx = db.transaction('pageviews', 'readwrite');
-                tx.objectStore('pageviews').add({
-                    path: '/terms.html',
-                    referrer: document.referrer ? 'internal' : 'direct',
-                    device: window.innerWidth < 768 ? 'mobile' : window.innerWidth < 1024 ? 'tablet' : 'desktop',
-                    viewport: window.innerWidth + 'x' + window.innerHeight,
-                    lang: navigator.language,
-                    sessionId: sessionStorage.getItem('st_sid') || (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)),
-                    utm: { source: 'direct', medium: 'none', campaign: 'none' },
-                    timestamp: Date.now()
-                });
-            }
-        };
-    })();
-    </script>
+    
 </body>
 </html>

@@ -216,9 +216,8 @@
                 });
 
                 if (res.ok) {
-                    showStatus('Message sent. We will reply to your email.', 'success');
-                    form.reset();
-                    if (window.hcaptcha) hcaptcha.reset();
+                    status.style.display = 'none';
+                    thankYou(form, name.split(' ')[0]);
                     fraudDetector.fieldInteractions.clear();
                 } else {
                     showStatus('Something went wrong. Please email us directly.', 'error');

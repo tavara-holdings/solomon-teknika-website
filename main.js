@@ -175,6 +175,10 @@
                 return;
             }
 
+            // hCaptcha: the form service refuses a message without it
+            const human = form.querySelector('[name="h-captcha-response"]');
+            if (!human || !human.value) { showStatus(human ? 'Please tick the box to show you are human.' : 'The robot check did not load. Please email us directly at blas@solomonteknika.com.', 'error'); return; }
+
             // Rate limit check: only complete messages count
             if (!rateLimiter.check()) {
                 showStatus('Too many submissions. Please try again in a few minutes.', 'error');
@@ -196,6 +200,7 @@
                     from_name: 'SOLOMON TEKNIKA Website',
                     replyto: email,
                     name, email, company, interest, message,
+                    'h-captcha-response': human.value,
                     _fraud_score: fraud.score,
                     _fraud_flags: fraud.flags.join(', ') || 'CLEAN',
                     _time_on_page: fraud.timeOnPage + 's',
@@ -213,6 +218,7 @@
                 if (res.ok) {
                     showStatus('Message sent. We will reply to your email.', 'success');
                     form.reset();
+                    if (window.hcaptcha) hcaptcha.reset();
                     fraudDetector.fieldInteractions.clear();
                 } else {
                     showStatus('Something went wrong. Please email us directly.', 'error');

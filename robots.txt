@@ -1,9 +1,5 @@
-# robots.txt — SOLOMON TEKNIKA
-# https://solomonteknika.com
-
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /_next/
 
-Sitemap: https://solomonteknika.com/sitemap.xml
+Sitemap: https://www.solomonteknika.com/sitemap.xml

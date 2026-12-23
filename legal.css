@@ -1,0 +1,23 @@
+/* Light restyle for the blog and privacy page, loaded after each page's own styles. Text is untouched. */
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;background:#F8F4ED!important;color:#0A1A35!important;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif!important;font-variant-numeric:lining-nums;color:#0A1A35!important;letter-spacing:-.01em!important;font-weight:500!important;line-height:1.15!important;text-transform:none!important}
+h1{font-size:clamp(2.2rem,5.2vw,4.2rem)!important;letter-spacing:-.025em!important;line-height:1.06!important;text-wrap:balance}
+h2{font-size:clamp(1.6rem,2.8vw,2.3rem)!important}
+.st-bar{position:sticky!important;top:0;z-index:50;display:flex!important;justify-content:space-between;align-items:center;height:72px;padding:0 clamp(20px,4vw,56px)!important;margin:0!important;max-width:none!important;background:#F8F4ED!important;border:0!important;border-bottom:1px solid #DDD5C4!important;box-shadow:none!important;backdrop-filter:none!important}
+.st-bar a{color:#0A1A35!important;text-decoration:none!important;font-size:.975rem!important;font-weight:500!important}.st-brand{display:flex;align-items:center;gap:.65rem;font-weight:700!important}.st-links{display:flex;gap:clamp(1rem,2.4vw,2.2rem)}.st-links a{padding:.75rem 0}.st-links a:hover{text-decoration:underline!important;text-decoration-color:#F97316!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
+.hero,.blog-hero,.article-header,header.article-header{background:none!important;color:#0A1A35!important;text-align:left!important;border-bottom:1px solid #DDD5C4!important;padding-top:clamp(2.5rem,6vw,5rem)!important}
+.hero::before,.hero::after,.article-header::before,.article-header::after{display:none!important}
+.hero *,.blog-hero *,.article-header *{color:#4C566A!important;-webkit-text-fill-color:currentColor;margin-left:0!important;text-align:left!important}.hero h1,.blog-hero h1,.article-header h1{color:#0A1A35!important}
+.hero .container,.hero-inner,.blog-hero .container,.article-header .container{margin:0 auto!important}
+.hero-badge{background:none!important;border:0!important;padding:0!important;text-transform:none!important;letter-spacing:0!important;font-size:1rem!important}
+article p,article li,.article-content p,.article-content li,.container p,.container li{color:#36405A!important}
+.highlight-box,.framework-box,.comparison-box,.internal-links,.link-card,.stat-card,.highlight{background:#FFFDF8!important;border:1px solid #DDD5C4!important;border-left:2px solid #F97316!important;border-radius:4px!important;box-shadow:none!important;color:#0A1A35!important}.link-card{border-left-width:1px!important}
+.stat-card *,.highlight-box *,.framework-box *,.comparison-box *,.accent-purple,.accent-orange{color:#0A1A35!important}
+table{background:#FFFDF8!important;display:block;overflow-x:auto;box-shadow:none!important}th{background:#FFFDF8!important;color:#0A1A35!important;border-bottom:2px solid #0A1A35!important}
+article a:not(.cta-button),.article-content a,.internal-links a,.link-card a,.back{color:#0A1A35!important;text-decoration:underline!important;text-decoration-color:#F97316!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
+.blog-grid-section,.blog-grid{background:none!important}.blog-card{background:none!important;border:0!important;border-top:1px solid #0A1A35!important;border-radius:0!important;box-shadow:none!important;transform:none!important}.blog-card .card-body{padding-left:0!important}.card-color-bar{display:none!important}
+.card-tag{background:none!important;color:#4C566A!important;padding:0!important;border:0!important;text-transform:none!important;letter-spacing:0!important;font-size:.9375rem!important}.card-excerpt,.card-meta{color:#4C566A!important}.read-more{color:#0A1A35!important;font-weight:700!important}
+.cta-section{background:#FFFDF8!important;color:#0A1A35!important;border:1px solid #DDD5C4!important;border-width:1px 0!important}.cta-section p{color:#4C566A!important}
+.cta-button{background:#0A1A35!important;color:#F8F4ED!important;border-radius:0!important;font-weight:700!important;box-shadow:none!important;border:0!important;text-decoration:none!important}
+footer,.footer,.article-footer{background:none!important;color:#4C566A!important;border-top:1px solid #DDD5C4!important}footer *,.footer *,.article-footer *{color:#4C566A!important;font-family:inherit!important}footer h3,footer h4{color:#0A1A35!important}
+@media(max-width:600px){.st-brand span{display:none}h1{overflow-wrap:anywhere}}

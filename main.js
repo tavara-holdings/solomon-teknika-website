@@ -194,19 +194,15 @@
             btn.textContent = 'Sending...';
 
             try {
+                const sel = document.getElementById('cfInterest'), topic = sel.options[sel.selectedIndex].text;
                 const payload = {
                     access_key: CONFIG.WEB3FORMS_KEY,
-                    subject: `SOLOMON TEKNIKA: ${interest} inquiry from ${name}${company ? ' (' + company + ')' : ''}`,
+                    subject: `SOLOMON TEKNIKA | ${topic} | ${name}${company ? ' (' + company + ')' : ''}`,
                     from_name: 'SOLOMON TEKNIKA Website',
                     replyto: email,
-                    name, email, company, interest, message,
+                    name, email, organization: company || 'Not given', interested_in: topic, message,
                     'h-captcha-response': human.value,
-                    _fraud_score: fraud.score,
-                    _fraud_flags: fraud.flags.join(', ') || 'CLEAN',
-                    _time_on_page: fraud.timeOnPage + 's',
-                    _interactions: fraud.interactions,
-                    _mouse_events: fraud.mouseEvents,
-                    _suspicious: fraud.isSuspicious ? 'YES, review carefully' : 'No'
+                    spam_check: fraud.isSuspicious ? 'Review carefully (' + fraud.flags.join(', ') + ')' : 'Clean'
                 };
 
                 const res = await fetch('https://api.web3forms.com/submit', {
@@ -216,9 +212,8 @@
                 });
 
                 if (res.ok) {
-                    showStatus('Message sent. We will reply to your email.', 'success');
-                    form.reset();
-                    if (window.hcaptcha) hcaptcha.reset();
+                    status.style.display = 'none';
+                    thankYou(form, name.split(' ')[0]);
                     fraudDetector.fieldInteractions.clear();
                 } else {
                     showStatus('Something went wrong. Please email us directly.', 'error');

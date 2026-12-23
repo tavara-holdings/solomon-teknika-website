@@ -28,3 +28,17 @@
   };
   load();
 })();
+
+/* Clear thank-you in place of the form, brought into view. */
+window.thankYou = function (form, name) {
+  var p = document.createElement('div'), h = document.createElement('h3'), t = document.createElement('p'), g = document.createElement('p'), b = document.createElement('button');
+  p.className = 'thanks'; p.tabIndex = -1; p.setAttribute('role', 'status');
+  h.textContent = name ? 'Thank you, ' + name + '.' : 'Thank you.';
+  t.textContent = 'We have received your message and will reply to your email soon.';
+  g.className = 'day'; g.textContent = 'Have a nice day ahead!';
+  b.type = 'button'; b.textContent = 'Send another message';
+  b.addEventListener('click', function () { p.remove(); form.hidden = false; form.style.display = ''; form.scrollIntoView({ block: 'center' }); });
+  p.append(h, t, g, b); form.parentNode.insertBefore(p, form); form.reset(); if (window.hcaptcha) hcaptcha.reset();
+  form.hidden = true; form.style.display = 'none';
+  p.scrollIntoView({ block: 'center' }); p.focus({ preventScroll: true });
+};

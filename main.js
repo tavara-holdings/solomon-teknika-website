@@ -177,7 +177,7 @@
 
             // hCaptcha: the form service refuses a message without it
             const human = form.querySelector('[name="h-captcha-response"]');
-            if (!human || !human.value) { showStatus(human ? 'Please tick the box to show you are human.' : 'The robot check did not load. Please email us directly at blas@solomonteknika.com.', 'error'); return; }
+            const problem = robotProblem(); if (problem) { showStatus(problem, 'error'); return; }
 
             // Rate limit check: only complete messages count
             if (!rateLimiter.check()) {
